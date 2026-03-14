@@ -1,0 +1,669 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Color Palette */
+  --luxury-black: #0B0B0B;
+  --luxury-black-soft: #141414;
+  --deep-gold: #C6A96F;
+  --soft-beige: #E8E1D8;
+  --accent-glow: #F5C77A;
+  --white: #FFFFFF;
+  
+  /* Typography */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Spacing */
+  --section-padding: 8rem 2rem;
+  --container-max-width: 1440px;
+  
+  /* Transitions */
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--luxury-black);
+  color: var(--soft-beige);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+h1, h2 {
+  padding-bottom: 0.75rem;
+}
+
+h1::after, h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: var(--deep-gold);
+  transition: var(--transition-smooth);
+}
+
+h1.text-center::after, h2.text-center::after {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: var(--font-heading);
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: rgba(11, 11, 11, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+}
+
+.glass-gold {
+  background: rgba(198, 169, 111, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(198, 169, 111, 0.2);
+}
+
+/* Container */
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: var(--deep-gold);
+  color: var(--luxury-black);
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(198, 169, 111, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--accent-glow);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(245, 199, 122, 0.4);
+}
+
+.btn-glass {
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  backdrop-filter: blur(10px);
+  transition: var(--transition-smooth);
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--deep-gold);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transition: var(--transition-smooth);
+}
+
+.reveal.active {
+  opacity: 1;
+}
+
+/* Layout Sections */
+section {
+  padding: var(--section-padding);
+  position: relative;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: var(--container-max-width);
+  z-index: 1000;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 !important;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  flex: 2;
+  justify-content: center;
+}
+
+.nav-links a {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+  color: var(--deep-gold);
+}
+
+.logo {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.brand-logo {
+  height: 60px;
+  width: auto;
+  transition: var(--transition-smooth);
+}
+
+.brand-logo:hover {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px rgba(198, 169, 111, 0.5));
+}
+
+.brand-logo-footer {
+  height: 50px;
+  width: auto;
+  margin-bottom: 1rem;
+}
+
+.gold {
+  color: var(--deep-gold);
+}
+
+.contact-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.contact-item {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+}
+
+/* Hero Section */
+.hero-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-bg-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out, transform 10s linear;
+  transform: scale(1.1);
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(11, 11, 11, 0.6), rgba(11, 11, 11, 0.8));
+  z-index: -1;
+}
+
+.hero-detail-image {
+  position: absolute;
+  right: 5%;
+  bottom: 10%;
+  width: 300px;
+  height: auto;
+  border-radius: 12px;
+  transform: rotate(5deg);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 2rem;
+}
+
+.hero-content p {
+  font-size: 1.25rem;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  opacity: 0.8;
+}
+
+/* About Section */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6rem;
+}
+
+.about-content p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.about-image img:hover {
+  transform: scale(1.02);
+}
+
+/* Showcase Section */
+.showcase-section {
+  background: radial-gradient(circle at center, #1a1a1a 0%, #0b0b0b 100%);
+}
+
+.aircraft-visualization {
+  position: relative;
+  height: 600px;
+  margin-top: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.transformation-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.transform-layer {
+  position: absolute;
+  max-width: 80%;
+  max-height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+  filter: drop-shadow(0 0 30px rgba(0, 0, 0, 0.5));
+}
+
+.transform-layer.active {
+  opacity: 1;
+}
+
+.layer-blueprint {
+  filter: drop-shadow(0 0 20px rgba(198, 169, 111, 0.3));
+}
+
+.aircraft-info {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.aircraft-info.left { left: 5%; }
+.aircraft-info.right { right: 5%; }
+
+.info-block {
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+}
+
+.info-block .label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  color: var(--deep-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.info-block .value {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.info-block:hover {
+  transform: scale(1.1);
+  color: var(--accent-glow);
+}
+
+/* Fleet Section */
+.section-title {
+  font-size: 3rem;
+  margin-bottom: 4rem;
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.fleet-card {
+  padding: 2rem;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.fleet-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--deep-gold);
+  box-shadow: 0 10px 40px rgba(198, 169, 111, 0.1);
+}
+
+.card-image {
+  height: 200px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.fleet-card:hover .card-image img {
+  transform: scale(1.1);
+}
+
+.fleet-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.specs {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Advantages Section */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.adv-card {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.adv-card h3 {
+  margin-bottom: 1rem;
+  color: var(--deep-gold);
+}
+
+/* Booking Section */
+.booking-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+input, select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.25rem;
+  border-radius: 8px;
+  color: var(--white);
+  font-family: var(--font-body);
+  transition: var(--transition-fast);
+}
+
+.visual-selection-label {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  color: var(--deep-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+
+.aircraft-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.aircraft-option {
+  position: relative;
+  cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.aircraft-option img {
+  width: 100%;
+  height: 80px;
+  object-fit: cover;
+  opacity: 0.6;
+  transition: var(--transition-smooth);
+}
+
+.aircraft-option span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0.25rem;
+  background: rgba(11, 11, 11, 0.8);
+  font-size: 0.65rem;
+  font-family: var(--font-heading);
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.aircraft-option:hover img {
+  opacity: 0.9;
+}
+
+.aircraft-option.active {
+  border-color: var(--deep-gold);
+  box-shadow: 0 0 20px rgba(198, 169, 111, 0.2);
+}
+
+.aircraft-option.active img {
+  opacity: 1;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--deep-gold);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Footer */
+.footer {
+  padding: 6rem 2rem 3rem;
+  background: #050505;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+.footer-brand p {
+  margin-top: 1.5rem;
+  opacity: 0.5;
+}
+
+.footer-nav, .footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-nav h4, .footer-contact h4 {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--deep-gold);
+}
+
+.footer-nav a, .footer-contact a {
+  opacity: 0.6;
+}
+
+.footer-nav a:hover, .footer-contact a:hover {
+  opacity: 1;
+  color: var(--deep-gold);
+}
+
+/* Global Network */
+#network-globe {
+  height: 600px;
+  margin-top: 2rem;
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.w-full { width: 100%; }
+
+/* Mobile Reponsiveness */
+@media (max-width: 992px) {
+  .navbar { width: 95%; }
+  .nav-links, .contact-links { display: none; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-content h1 { font-size: 3rem; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--luxury-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--deep-gold);
+}
